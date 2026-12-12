@@ -1,0 +1,21 @@
+[package]
+name = "bedrust-test"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dev-dependencies]
+bedrust-auth = { path = "../auth" }
+bedrust-block = { path = "../block" }
+bedrust-chunk = { path = "../chunk" }
+bedrust-command = { path = "../command" }
+bedrust-entity = { path = "../entity" }
+bedrust-gameplay = { path = "../gameplay" }
+bedrust-item = { path = "../item" }
+bedrust-net = { path = "../net" }
+bedrust-permission = { path = "../permission" }
+bedrust-player = { path = "../player" }
+bedrust-plugin = { path = "../plugin" }
+bedrust-protocol = { path = "../protocol" }
+bedrust-storage = { path = "../storage" }
+bedrust-world = { path = "../world" }

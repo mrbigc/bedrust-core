@@ -1,0 +1,14 @@
+[package]
+name = "bedrust-gameplay"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bedrust-block = { path = "../block" }
+bedrust-item = { path = "../item" }
+bedrust-player = { path = "../player" }
+bedrust-world = { path = "../world" }
+
+[dev-dependencies]
+bedrust-auth = { path = "../auth" }

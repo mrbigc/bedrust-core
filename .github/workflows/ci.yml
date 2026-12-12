@@ -1,0 +1,37 @@
+name: BEDRUST CORE Linux CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: Build & Test BEDRUST CORE (Linux x86_64)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout BEDRUST CORE
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy lints
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Build workspace (debug & release)
+        run: |
+          cargo build --workspace
+          cargo build --workspace --release
+
+      - name: Run unit and integration tests
+        run: cargo test --workspace -- --nocapture
+
+      - name: Verify binary config check
+        run: ./target/release/bedrust-core --check-config

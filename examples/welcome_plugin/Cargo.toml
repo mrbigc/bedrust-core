@@ -1,0 +1,8 @@
+[package]
+name = "welcome_plugin"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+bedrust-api = { path = "../../crates/api" }

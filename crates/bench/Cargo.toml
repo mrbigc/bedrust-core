@@ -1,0 +1,17 @@
+[package]
+name = "bedrust-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bedrust-bench"
+path = "src/main.rs"
+
+[dependencies]
+bedrust-auth = { path = "../auth" }
+bedrust-chunk = { path = "../chunk" }
+bedrust-entity = { path = "../entity" }
+bedrust-net = { path = "../net" }
+bedrust-protocol = { path = "../protocol" }
+bedrust-world = { path = "../world" }

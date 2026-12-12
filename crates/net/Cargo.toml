@@ -1,0 +1,16 @@
+[package]
+name = "bedrust-net"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+p384 = { version = "0.13", features = ["ecdsa", "pkcs8", "std"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+bedrust-config = { path = "../config" }
+
+[target.'cfg(windows)'.dependencies]
+str0m = { version = "0.24", default-features = false, features = ["wincrypto"] }
+
+[target.'cfg(not(windows))'.dependencies]
+str0m = { version = "0.24", default-features = false, features = ["rust-crypto"] }

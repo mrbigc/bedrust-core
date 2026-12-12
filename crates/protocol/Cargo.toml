@@ -1,0 +1,9 @@
+[package]
+name = "bedrust-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+flate2 = { version = "1.0", default-features = false, features = ["rust_backend"] }
+snap = "1.1"

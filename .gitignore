@@ -1,0 +1,26 @@
+/target
+/world_data
+/worlds
+/plugins
+/resource_packs
+ops.json
+bans.json
+whitelist.json
+**/*.rs.bk
+*.pdb
+*.rmck
+*.rmcp
+*.rmcm
+Cargo.lock
+bedrust.conf
+.DS_Store
+Thumbs.db
+
+# Internal local workflow and agent notes (kept local, excluded from public repo)
+.agents/
+AGENTS.md
+PROJECT_SPEC.md
+ROADMAP.md
+TASKS.md
+docs/reports/
+docs/decisions/

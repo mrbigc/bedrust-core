@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/config",
+    "crates/net",
+    "crates/protocol",
+    "crates/auth",
+    "crates/block",
+    "crates/chunk",
+    "crates/world",
+    "crates/storage",
+    "crates/item",
+    "crates/entity",
+    "crates/player",
+    "crates/gameplay",
+    "crates/permission",
+    "crates/command",
+    "crates/plugin",
+    "crates/api",
+    "crates/core",
+    "crates/test",
+    "crates/bench",
+    "examples/welcome_plugin",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

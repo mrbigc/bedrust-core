@@ -1,0 +1,36 @@
+[package]
+name = "bedrust-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bedrust-core"
+path = "src/main.rs"
+
+[dependencies]
+bedrust-api = { path = "../api" }
+bedrust-auth = { path = "../auth" }
+bedrust-block = { path = "../block" }
+bedrust-chunk = { path = "../chunk" }
+bedrust-command = { path = "../command" }
+bedrust-config = { path = "../config" }
+bedrust-item = { path = "../item" }
+bedrust-net = { path = "../net" }
+bedrust-permission = { path = "../permission" }
+bedrust-player = { path = "../player" }
+bedrust-plugin = { path = "../plugin" }
+bedrust-protocol = { path = "../protocol" }
+bedrust-storage = { path = "../storage" }
+bedrust-world = { path = "../world" }
+wasmi = "0.40"
+
+[dev-dependencies]
+p384 = { version = "0.13", features = ["ecdh", "ecdsa", "pkcs8", "std"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+str0m = { version = "0.24", default-features = false, features = ["wincrypto"] }
+
+[target.'cfg(not(windows))'.dev-dependencies]
+str0m = { version = "0.24", default-features = false, features = ["rust-crypto"] }

@@ -1,0 +1,9 @@
+[package]
+name = "bedrust-world"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bedrust-block = { path = "../block" }
+bedrust-chunk = { path = "../chunk" }

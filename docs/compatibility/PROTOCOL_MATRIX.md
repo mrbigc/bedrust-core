@@ -1,0 +1,14 @@
+# bedrust-core protocol compatibility matrix
+
+Under the Evidence Over Claims rule, a feature is marked Verified (Automated) when covered by passing automated tests, and Verified (Real Client) only when tested with an actual Minecraft Bedrock Edition client.
+
+| Layer or feature | Spec target | Automated test status | Real Bedrock client status |
+|---|---|---|---|
+| Transport: RakNet v11 offline (`UnconnectedPing/Pong`, MOTD, `OpenConnection1/2`) | RakNet v11 (UDP) | Verified (`bedrust-net`) | Pending real-client test |
+| Transport: RakNet connected (`ConnectionRequest`, `Accepted`, `NewIncoming`, `ConnectedPing/Pong`, `Disconnect`, `ACK/NACK`, retransmission, outbound >MTU fragmentation, bounded reassembly) | RakNet v11 | Verified (`bedrust-net`) | Pending real-client test |
+| Transport: NetherNet (`NetworkType: 2`, HTTP `/v1/join`, WebRTC ICE/DTLS/SCTP `ReliableDataChannel`, P-384 `a=identity`) | Bedrock `26.60` / `26.70+` (required) | Verified (`bedrust-net` and `bedrust-core` live `str0m` WebRTC E2E) | Verified (Real Client `1.26.70-Windows GDK`) |
+| Protocol: framing, compression, and NBT (`0xFE` Batch, VarInt/VarLong/ZigZag, Zlib raw Deflate, Snappy, decompression-bomb guard, Bedrock Network NBT with depth guard) | Bedrock `26.70` (proto `2259`, configurable) | Verified (`bedrust-protocol`, `bedrust-test` 5,000-iter fuzzer) | Verified for NetherNet login/gameplay flow |
+| Pre-spawn sequence (`JigsawStructureData`, `VoxelShapes`, `StartGame`, `ItemRegistry`, `CreativeContent`, `SetTime`, `RequestChunkRadius`/`ChunkRadiusUpdated`, `NetworkChunkPublisherUpdate`, `LevelChunk`, `PlayStatus(PlayerSpawn)`) | Bedrock `26.70` (proto `2259`) | Verified (`bedrust-core` live WebRTC and UDP) | Verified (Real Client `1.26.70-Windows GDK` spawned) |
+| Auth and encryption (ES384 P-384 chain vs Mojang root, ECDH P-384, `ServerToClientHandshake`, `ClientToServerHandshake`, AES-256-CTR + 8B SHA-256 checksum) | Bedrock modern encryption | Verified (`bedrust-auth`, `bedrust-core` 2-client live UDP) | Pending real-client online-mode test |
+| World and chunks (SubChunk v8 paletted network encoding with Bedrock FNV-1a 32-bit block-state hashes, Plains Overworld generator, atomic disk persistence across restarts) | Bedrock v8 SubChunk and hashed block IDs | Verified (`crates/block`, `crates/chunk`, `crates/world`, `crates/storage`, `crates/core`) | Verified (`1.26.70` Plains terrain render and block breaking) |
+| Multiplayer gameplay (`Text`, `AddPlayer`, `AddActor`, `RemoveEntity`, `MovePlayer`, `PlayerAuthInput`, `SetActorData`, `UpdateAbilities`, `InventoryContent`, `Interact`/`ContainerOpen`/`ContainerClose`, `UpdateBlock`, `CommandRequest`, commands, permissions, plugins) | Survival core | Verified (`bedrust-core` 2-client encrypted UDP and unit/integration suites) | Verified for movement, gravity/breathing, inventory open, and block breaking |

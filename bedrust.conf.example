@@ -1,0 +1,33 @@
+# bedrust-core server configuration
+
+# Name shown in the Minecraft Bedrock server list.
+# Allowed values: Any non-empty string
+server-name=bedrust-core Server
+
+# World folder and level display name.
+# Allowed values: Any non-empty string
+world-name=bedrust-core World
+
+# Network port for NetherNet (TCP/WebRTC) and RakNet (UDP).
+# Allowed values: 1 to 65535
+server-port=19132
+
+# Default gamemode for players.
+# Allowed values: "survival", "creative", "adventure"
+gamemode=survival
+
+# Maximum number of players allowed on the server at once.
+# Allowed values: Any positive integer
+max-players=20
+
+# Network transport mode for incoming Bedrock connections.
+# Allowed values: "dual", "nethernet", "raknet"
+transport-mode=dual
+
+# Require Xbox Live authentication (set false for local/offline play).
+# Allowed values: true, false
+online-mode=false
+
+# Enable verbose protocol and transport debug logs.
+# Allowed values: true, false
+verbose=false
